@@ -1,3 +1,19 @@
+# Self-Assessment
+
+# 1. The hardest part for me is deciding what to do with missing
+# values. Using the average is helpful, but it might not always
+# be close to the original value. Knowing why the data is missing
+# would help me decide what to do with it.
+
+# 2. I think someone looking at my code for the first time would
+# be able to understand it. I added comments throughout the code
+# to explain the changes I made and the reasons behind them.
+
+# 3. I was surprised to see 9999 listed as a quantity sold.
+# It showed me how one wrong number can change the average
+# and affect the overall results.
+
+
 import pandas as pd
 
 # --- Exercise 1 ---
@@ -60,4 +76,17 @@ print(df.describe())
 # A quantity of 9999 seems too high and was probably entered by mistake.
 
 # Remove the incorrect quantities so they don't affect the results.
-df = df[df["quantity_sold"] != 9999]
+df = df[df["quantity_sold"] != 9999] 
+
+# --- Exercise 7 ---
+
+# Export the cleaned data into a new CSV file for the next lab.
+df.to_csv("data/clean_sales.csv", index=False)
+
+# Open the new file to make sure the data was saved correctly.
+clean_df = pd.read_csv("data/clean_sales.csv")
+clean_df.info()
+
+# Read the file again so Python recognizes the order dates as dates.
+clean_df = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
+clean_df.info()
