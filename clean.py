@@ -43,4 +43,21 @@ df["quantity_sold"] = df["quantity_sold"].astype(int)
 # Find the total revenue for each order.
 df["revenue"] = (df["unit_price"] * df["quantity_sold"]).round(2)
 
-print(df.dtypes)
+print(df.dtypes) 
+
+# --- Exercise 5 ---
+print("Duplicate rows:", df.duplicated().sum())
+
+# Get rid of repeated rows to avoid counting a sale more than once.
+df = df.drop_duplicates()
+
+print("Shape after removing duplicates:", df.shape) 
+
+# --- Exercise 6 ---
+print(df.describe())
+
+# Negative revenue is normal because customers can return items.
+# A quantity of 9999 seems too high and was probably entered by mistake.
+
+# Remove the incorrect quantities so they don't affect the results.
+df = df[df["quantity_sold"] != 9999]
